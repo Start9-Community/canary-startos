@@ -10,6 +10,8 @@ export const manifest = setupManifest({
   marketingUrl: 'https://canarybitcoin.com',
   donationUrl: 'https://canarybitcoin.com/donations',
   description: { short, long },
+  // Client-IP forwarding requires header sanitization on plaintext HTTP.
+  osVersion: '0.4.1',
   volumes: ['main'],
   images: {
     frontend: {

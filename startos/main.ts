@@ -30,6 +30,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
   if (!electrumUrl) {
     throw new Error('Electrum server bridge address not yet available')
   }
+  const serverHost = '127.0.0.1'
+  const serverAddress = `${serverHost}:${serverPort}`
+  const serverUrl = `http://${serverAddress}`
   const mountpoint = '/app/data'
   const frontendOriginEnv = await getFrontendOriginEnv(effects)
   const localExplorerEnv = await getLocalExplorerEnv(effects)
@@ -69,14 +72,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
         env: {
           CANARY_NETWORK: 'mainnet',
           CANARY_ELECTRUM_URL: electrumUrl,
-          CANARY_BIND_ADDRESS: `0.0.0.0:${serverPort}`,
+          CANARY_BIND_ADDRESS: serverAddress,
           CANARY_DATA_DIR: mountpoint,
           CANARY_MODE: 'self-hosted',
           CANARY_SELF_HOSTED_ADMIN_PASSWORD: store.adminPassword,
           CANARY_SYNC_INTERVAL: '60',
-          // The web daemon proxies every API call from localhost, so login
-          // rate limiting keys on the client in X-Forwarded-For instead.
-          CANARY_TRUSTED_PROXY_IPS: '127.0.0.1,::1',
+          CANARY_TRUSTED_PROXY_IPS: serverHost,
           JWT_SECRET: store.jwtSecret,
           ...frontendOriginEnv,
           ...localExplorerEnv,
@@ -89,7 +90,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         fn: () =>
           sdk.healthCheck.checkWebUrl(
             effects,
-            `http://localhost:${serverPort}/api/block-headers/current`,
+            `${serverUrl}/api/block-headers/current`,
             {
               successMessage: i18n('The server is ready'),
               errorMessage: i18n('The server is not ready'),
@@ -108,9 +109,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
       exec: {
         command: sdk.useEntrypoint(),
         env: {
-          API_URL: `http://localhost:${serverPort}`,
-          // The StartOS HTTPS proxy replaces X-Forwarded-For with the client
-          // address; pass it to the server's login rate limiter.
+          API_URL: serverUrl,
+          // Requires every ingress to replace client-supplied X-Forwarded-For.
           CANARY_FORWARD_CLIENT_IP: 'true',
         },
       },

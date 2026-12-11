@@ -48,7 +48,7 @@ Two upstream images, unmodified — the application ships its front end and back
 | `backend-sub` | The server — the only one with a volume, and where the work happens |
 | `web-sub`     | The front end, which mounts nothing                                 |
 
-The two share the service network namespace, so the front end reaches the server over loopback and neither the server's port nor anything else is exported.
+The two share the service network namespace. The front end reaches the server over loopback.
 
 ## Volume and Data Layout
 
@@ -112,7 +112,7 @@ One interface.
 | --------- | ---- | ---- | ---- | ---------------------------------- |
 | Web UI    | `ui` | ui   | 3000 | The web interface of Canary Wallet |
 
-Bound on the `ui-multi` MultiHost over HTTP and not masked. The back end listens on 3001 inside the service and is never exported.
+Bound on the `ui-multi` MultiHost over HTTP and not masked. The back end listens only on `127.0.0.1:3001` and is never exported.
 
 A server upgraded from the StartOS 0.3.5 package also carried that version's `web-ui` host. `1.7.0:1`'s migration retires it, freeing its port; addresses added to it are not moved to `ui-multi`.
 
@@ -223,7 +223,7 @@ startos_managed_env_vars:
   - CANARY_MODE
   - CANARY_SELF_HOSTED_ADMIN_PASSWORD
   - CANARY_SYNC_INTERVAL
-  - CANARY_TRUSTED_PROXY_IPS # the web daemon on localhost; StartOS sets X-Forwarded-For
+  - CANARY_TRUSTED_PROXY_IPS # the web daemon's loopback address
   - JWT_SECRET
   - FRONTEND_URL
   - FRONTEND_URLS
@@ -234,7 +234,7 @@ startos_managed_env_vars:
   - CANARY_NTFY_TOKEN # only after Provision Publisher succeeds
   - CANARY_NTFY_TOPIC # only after Provision Publisher succeeds
   - API_URL # front end only
-  - CANARY_FORWARD_CLIENT_IP # front end only; forwards X-Forwarded-For
+  - CANARY_FORWARD_CLIENT_IP # front end only; requires sanitized X-Forwarded-For
 dependencies:
   - fulcrum # required only when selected; kind: running
   - electrs # required only when selected; kind: running
