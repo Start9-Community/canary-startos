@@ -1,22 +1,27 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.7.3:0',
+  version: '1.7.4:0',
   releaseNotes: {
-    en_US: `This update contains bug fixes and dependency updates:
-  - Slow Electrum servers, such as electrs with a large wallet history, now get more time to answer, so wallets sync instead of timing out
+    en_US: `This update contains security fixes, an improvement and dependency updates:
+  - Dates and numbers now follow your browser's region, so English speakers outside the US see day-first dates
+  - Patched the zlib and zstd libraries in the backend image
   - Updated frontend and backend dependencies`,
-    es_ES: `Esta actualización incluye correcciones de errores y actualizaciones de dependencias:
-  - Los servidores Electrum lentos, como electrs con un historial de cartera grande, ahora tienen más tiempo para responder, de modo que las carteras se sincronizan en lugar de agotar el tiempo de espera
+    es_ES: `Esta actualización incluye correcciones de seguridad, una mejora y actualizaciones de dependencias:
+  - Las fechas y los números ahora siguen la región de tu navegador, de modo que quienes usan inglés fuera de EE. UU. ven las fechas con el día primero
+  - Parcheadas las bibliotecas zlib y zstd en la imagen del backend
   - Actualizadas las dependencias del frontend y del backend`,
-    de_DE: `Dieses Update enthält Fehlerbehebungen und aktualisierte Abhängigkeiten:
-  - Langsame Electrum-Server, etwa electrs mit einer umfangreichen Wallet-Historie, haben jetzt mehr Zeit zu antworten, sodass Wallets synchronisiert werden, statt in eine Zeitüberschreitung zu laufen
+    de_DE: `Dieses Update enthält Sicherheitskorrekturen, eine Verbesserung und aktualisierte Abhängigkeiten:
+  - Datums- und Zahlenformate richten sich jetzt nach der Region deines Browsers, sodass englischsprachige Nutzer außerhalb der USA das Datum mit dem Tag zuerst sehen
+  - Gepatchte zlib- und zstd-Bibliotheken im Backend-Image
   - Frontend- und Backend-Abhängigkeiten aktualisiert`,
-    pl_PL: `Ta aktualizacja zawiera poprawki błędów i aktualizacje zależności:
-  - Wolne serwery Electrum, takie jak electrs z dużą historią portfela, mają teraz więcej czasu na odpowiedź, dzięki czemu portfele synchronizują się zamiast przekraczać limit czasu
+    pl_PL: `Ta aktualizacja zawiera poprawki bezpieczeństwa, jedno usprawnienie i aktualizacje zależności:
+  - Daty i liczby są teraz formatowane zgodnie z regionem przeglądarki, więc anglojęzyczni użytkownicy spoza USA widzą daty z dniem na początku
+  - Załatano biblioteki zlib i zstd w obrazie backendu
   - Zaktualizowano zależności frontendu i backendu`,
-    fr_FR: `Cette mise à jour contient des corrections de bugs et des mises à jour de dépendances :
-  - Les serveurs Electrum lents, comme electrs avec un historique de portefeuille important, disposent désormais de plus de temps pour répondre, afin que les portefeuilles se synchronisent au lieu d'expirer
+    fr_FR: `Cette mise à jour contient des correctifs de sécurité, une amélioration et des mises à jour de dépendances :
+  - Les dates et les nombres suivent désormais la région de votre navigateur, de sorte que les anglophones hors des États-Unis voient les dates avec le jour en premier
+  - Correctifs des bibliothèques zlib et zstd dans l'image du backend
   - Mise à jour des dépendances du frontend et du backend`,
   },
   migrations: {},
